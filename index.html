@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AI Agents Academy</title>
+<meta name="claude:search" content="A beginner course in AI agents with lessons, a quiz, a 12-week plan, free certificate links, a first Python project and progress tracking.">
+<style>
+:root{color-scheme:light;--bg:#f3f4fc;--c:#fff;--t:#171a3a;--m:#555a7d;--l:#dcdef0;--a:#5b45d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1030;--c:#171b45;--t:#eef0ff;--m:#b0b5dd;--l:#2d3270;--a:#a795ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1030;--c:#171b45;--t:#eef0ff;--m:#b0b5dd;--l:#2d3270;--a:#a795ff}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif;display:flex;flex-wrap:wrap}
+nav{background:linear-gradient(170deg,#111447,#452b98);padding:14px;width:220px;min-height:100vh}
+nav b{color:#fff;display:block;margin:6px 8px 14px}nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#dcd9ff}
+nav .on{background:#ffffff28;color:#fff}
+main{flex:1;min-width:0;padding:24px;max-width:820px}
+button,input,textarea,select{font:inherit;border-radius:7px;padding:7px 12px}button{cursor:pointer;border:1px solid var(--a);background:var(--c);color:var(--t)}
+.box,details{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}a{color:var(--a)}small{color:var(--m)}progress{width:100%;accent-color:var(--a)}
+pre{overflow-x:auto;background:var(--bg);padding:12px;border-radius:8px;font-size:13px}label{display:block;margin:4px 0}
+@media(max-width:700px){nav{width:100%;min-height:0;display:flex;overflow-x:auto;gap:4px}nav b{display:none}nav button{width:auto;white-space:nowrap}main{padding:14px;flex-basis:100%}}
+</style></head><body><nav id="n"></nav><main id="m"></main>
+<script>
+let S={done:{},best:null,days:[],hrs:7};try{Object.assign(S,JSON.parse(localStorage.aaa||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.aaa=JSON.stringify(S)}catch(e){}};
+const yt=q=>`<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">Search YouTube: ${q}</a>`;
+const ln=(u,t)=>`<a target="_blank" rel="noopener" href="${u}">${t}</a>`;
+const check=(k,t)=>`<label><input type="checkbox" ${S.done[k]?'checked':''} onchange="tick('${k}',this.checked)"> ${t}</label>`;
+function tick(k,v){v?S.done[k]=1:delete S.done[k];const d=new Date().toLocaleDateString('en-CA');if(v&&!S.days.includes(d))S.days.push(d);save()}
+const L=[
+['What is Artificial Intelligence?','AI means software doing tasks that usually need human judgement, such as recognising a face or understanding a sentence. It exists because many tasks are too messy to write as fixed rules.','Your email app moving junk to the spam folder.','List 3 AI features on your phone.'],
+['Machine learning and deep learning','Machine learning (ML) is a way to build AI: instead of writing rules, you show the computer many examples and it learns a pattern. Deep learning is ML using neural networks (layers of simple maths units), which work well for images, sound and text. So deep learning sits inside ML, which sits inside AI.','Show thousands of labelled spam and normal emails, and the model learns to tell them apart.','Write what examples you would need to teach a computer to spot ripe mangoes.'],
+['Generative AI and LLMs','Traditional AI mostly predicts or sorts (spam or not). Generative AI creates new content. A Large Language Model (LLM) is generative AI trained on huge amounts of text to predict the next token (a word or piece of a word). ChatGPT is a chat app built on such models.','“Write a leave request” produces a new email.','Ask any free chatbot to explain “token”, then check it against this lesson.'],
+['Chatbots vs AI agents','A chatbot replies. An AI agent is given a goal, chooses steps, uses tools (search, calculator, email), looks at the results and continues until done. You need an agent when answering is not enough and something must be done.','Chatbot: tells you how to book a train. Agent: checks trains, compares them and asks you to approve a booking.','Break “plan my study week” into 4 agent steps.'],
+['What is Agentic AI?','“Agentic” describes how much a system decides for itself. A fixed script is low. A system that plans, acts, checks and retries is high. More freedom also means more risk, so important actions should need human approval.','An agent drafts a refund, and a person approves it before money moves.','Name one action an agent should never do without asking you.'],
+['Real-world uses','Agents are used for customer support, coding help, research summaries, data analysis and office workflows. They suit multi-step work where mistakes can be checked. LLMs can hallucinate (state false things confidently), so verify important output.','A support agent looks up an order, explains the delay and passes hard cases to a human.','Pick one use and list the tools it needs.']];
+const Q=[
+['Which is the broadest term?','Deep learning|Artificial Intelligence|Machine learning|LLM',1,'ML, deep learning and LLMs all sit inside AI.'],
+['How does machine learning mainly learn?','From examples|From hand-written rules only|By guessing once|From hardware',0,'It finds patterns in data.'],
+['Deep learning uses…','spreadsheets|neural networks with many layers|only if-statements|search engines',1,'“Deep” refers to the many layers.'],
+['Which is generative AI?','Spam filter|Fraud score|Writing a new poem|Sorting files',2,'It creates new content.'],
+['An LLM mainly predicts…','the next token|stock prices|your location|file sizes',0,'Text is generated token by token.'],
+['ChatGPT is…','a programming language|a chat app built on LLMs|a database|an operating system',1,'The app uses models underneath.'],
+['What best marks an agent?','Longer replies|A nicer screen|Using tools to pursue a goal|Faster typing',2,'It acts, observes and continues.'],
+['A hallucination is…','a confident false answer|a slow reply|a login error|a long prompt',0,'Always verify key facts.'],
+['Human-in-the-loop means…','humans type all output|no AI is used|a person approves key steps|the agent runs forever',2,'It limits harm from mistakes.'],
+['A token is…','a password only|a word or piece of a word|a whole book|a server',1,'Models read and write in tokens.'],
+['Scenario: an agent may send emails to customers. Safest design?','Send instantly|Draft, then wait for approval|Delete the inbox|Hide the logs',1,'Sending cannot be undone.'],
+['Scenario: you need to label photos as cat or dog. Best fit?','A machine learning classifier|A calculator|An email agent|A text file',0,'It is a sorting task learned from examples.'],
+['Scenario: a bot says how to check an order but cannot check it. What is missing?','A bigger font|A tool to look up orders|More greetings|A logo',1,'Tools let it act on real data.']];
+const MOD=[['Introduction to AI','AI, ML, LLMs, agents'],['Python basics','variables, loops, functions, files, classes'],['Tools','Git, VS Code, Colab, APIs, JSON, keys'],['LLMs and prompting','tokens, temperature, few-shot, tool calling'],['LLM APIs','requests, errors, a first chatbot'],['Agent fundamentals','tools, memory, planning'],['Frameworks','OpenAI Agents SDK or smolagents first, then LangGraph, then others'],['Build from scratch','tool loop, approval, testing'],['Advanced agents','RAG, embeddings, multi-agent, safety'],['Deployment','FastAPI, Streamlit, Docker, cost']];
+const W=['AI basics; install Python','Variables, lists, conditions','Loops, functions, files; Git','APIs, JSON, prompting','LLM APIs and a chatbot','Agent loop, tools, memory','One framework: first agent','Build and test a tool agent','RAG and embeddings','Multi-agent workflows','Two portfolio projects','Deploy, resume, mock interview'];
+const code=`from datetime import date
+
+notes = []  # memory while the program runs
+
+def add_note(text):      # tool 1: save a note
+    notes.append(text)
+    return "Saved."
+
+def list_notes(_):       # tool 2: show notes
+    return "\\n".join(notes) or "No notes yet."
+
+def today(_):            # tool 3: get the date
+    return str(date.today())
+
+TOOLS = {"add": add_note, "list": list_notes, "date": today}
+
+while True:              # the agent loop
+    command = input("You (add/list/date/quit): ").strip()
+    if command == "quit":
+        break
+    name, _, rest = command.partition(" ")  # split word and text
+    tool = TOOLS.get(name)                   # decide which tool
+    print(tool(rest) if tool else "I don't have that tool.")  # act`;
+const V={
+Dashboard(){const n=L.filter((_,i)=>S.done['l'+i]).length,next=L.findIndex((_,i)=>!S.done['l'+i]);let s=0,d=new Date();if(!S.days.includes(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);while(S.days.includes(d.toLocaleDateString('en-CA'))){s++;d.setDate(d.getDate()-1)}
+return `<p>Welcome to AI Agents Academy, a practical learning hub designed to help beginners understand artificial intelligence and build real AI agent skills. Follow the lessons, complete quizzes and projects, and use the roadmap to progress from fundamentals to a working AI portfolio.</p><p>Module 1 progress: ${n} of ${L.length} lessons, ${L.length-n} pending</p><progress max="${L.length}" value="${n}"></progress><div class="box">Level: ${S.best>=70?'AI foundations passed':'New beginner'}<br>Best quiz score: ${S.best==null?'not taken':S.best+'%'}<br>Certificates: ${['c0','c1','c2','c3'].filter(k=>S.done[k]).length}<br>Projects: ${S.done.p1?1:0}<br>Learning streak: ${s} day(s)</div><div class="box">Next: <b>${next>=0?L[next][0]:S.best>=70?'Start Python (week 2)':'Take the Module 1 quiz'}</b><br><button onclick="go('${next>=0?'Lessons':S.best>=70?'Roadmap':'Quiz'}')">Continue</button></div>`},
+Roadmap(){return `<p>Study hours per week: <input type="number" min="2" max="40" value="${S.hrs}" style="width:80px" onchange="S.hrs=Math.max(2,+this.value||7);save();go('Roadmap')"></p><p>At ${S.hrs} hours, plan on about ${Math.ceil(84/S.hrs)} weeks (assumes 84 hours in total). Each study day: 40% learn, 50% code, 10% review.</p>${W.map((w,i)=>`<div class="box">${check('w'+i,`<b>Stage ${i+1}:</b> ${w}`)}</div>`).join('')}<h2>Modules</h2><ol>${MOD.map(m=>`<li><b>${m[0]}</b>: ${m[1]}</li>`).join('')}</ol>`},
+Lessons(){return `<p><b>Goal:</b> explain what AI, LLMs and agents are, and when to use an agent.</p>${L.map((l,i)=>`<details><summary>${i+1}. ${l[0]}</summary><p>${l[1]}</p><p><b>Example:</b> ${l[2]}</p><p><b>Try it:</b> ${l[3]}</p>${check('l'+i,'Mark lesson complete')}</details>`).join('')}<div class="box"><b>Summary:</b> AI ⊃ machine learning ⊃ deep learning. LLMs generate text. Agents add goals, tools and a loop. People stay in charge of risky actions.</div><div class="box"><b>Agent loop</b><pre>Goal → Think → Use tool → Look at result → Done?
+         ↑_________________________ no ___|</pre></div>`},
+YouTube(){return `<p>These are searches, not hand-picked videos, so no titles or durations are claimed. Pick a recent beginner video.</p>${['IBM Technology what are AI agents','freeCodeCamp Python for beginners','CampusX generative AI','Krish Naik agentic AI','Codebasics LLM tutorial','Hugging Face agents course'].map(q=>`<p>${yt(q)}</p>`).join('')}`},
+Certificates(){return `<p>Checked 21 December 2026 by web search. Confirm the terms on each site before you start. Suggested order is top to bottom.</p>${[
+['freeCodeCamp: Python','https://www.freecodecamp.org/learn','Free certificate, projects or exam required, account needed. Good proof of coding. Long (weeks).'],
+['Kaggle Learn: Python, intro ML','https://www.kaggle.com/learn','Free completion certificate, account needed. A few hours each. Modest resume value.'],
+['Hugging Face: AI Agents Course','https://huggingface.co/learn/agents-course/unit0/introduction','Free certificate, graded work and account needed. Beginner to intermediate, needs Python. Most relevant here. Running model code may need paid inference credits.'],
+['Microsoft Learn: AI training','https://learn.microsoft.com/training','Free learning and badges. Microsoft certification exams are paid.']].map((c,i)=>`<div class="box">${ln(c[1],c[0])}<p>${c[2]}</p>${check('c'+i,'I completed this')}</div>`).join('')}`},
+Projects(){return `<h2>Project 1: personal assistant (free, no API key)</h2><p><b>Problem:</b> keep quick notes and check the date from one place. It teaches tools and the agent loop. Here <i>you</i> choose the tool; in Module 5 an LLM will choose it.</p><pre>You → loop → pick tool → run → reply</pre><p>Folder: <code>assistant/main.py</code> and <code>README.md</code>. Needs Python 3.</p><pre>${code}</pre><p><b>Run:</b> <code>python main.py</code>. Type <code>add buy milk</code> then <code>list</code>. Expected: <code>Saved.</code> then <code>buy milk</code>.</p><p><b>Common error:</b> “python is not recognized” means Python is not on PATH; reinstall and tick “Add to PATH”.</p><p><b>GitHub:</b> create a repository, choose “Add file”, upload both files, commit.</p><p><b>README:</b> title, what it does, how to run, example, what I learned.</p>${check('p1','I built, tested and uploaded it')}<p><b>Improve it:</b> save notes to a file.</p>`},
+Quiz(){return `<p>13 questions, pass mark 70%. Coding questions start with Python.</p><form onsubmit="grade(event)">${Q.map((q,i)=>`<fieldset class="box"><legend>${i+1}. ${q[0]}</legend>${q[1].split('|').map((o,j)=>`<label><input type="radio" required name="q${i}" value="${j}"> ${o}</label>`).join('')}<div id="f${i}"></div></fieldset>`).join('')}<button>Submit answers</button> <button type="button" onclick="go('Quiz')">Retake</button><p id="r" role="status"></p></form>`},
+Interview(){return `<p>Answer aloud first, then open.</p>${[['Beginner: What is an AI agent?','Software that pursues a goal by choosing steps, using tools and checking results.'],['Beginner: LLM vs agent?','The LLM generates text. An agent is the system around it: tools, memory and a loop.'],['Intermediate: What is RAG?','Retrieval-Augmented Generation: fetch relevant documents first, then let the model answer using them.'],['Intermediate: How do you protect API keys?','Keep them in environment variables, never in code or GitHub.'],['Advanced: How do you stop an agent looping forever?','Set step and cost limits, detect repeats and hand over to a human.'],['Scenario: the agent gives wrong facts. What do you do?','Check logs, ground it in trusted sources, add tests and require review.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}`},
+Resume(){const b=[];if(S.done.p1)b.push('Built a Python command-line assistant with three tools and an input loop.');if(S.best>=70)b.push('Studied AI, LLM and agent fundamentals.');['freeCodeCamp Python','Kaggle Learn','Hugging Face AI Agents Course','Microsoft Learn AI training'].forEach((c,i)=>S.done['c'+i]&&b.push('Completed: '+c));
+return `<h2>From your completed work</h2>${b.length?'<ul>'+b.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p>Finish the quiz, a project or a course and bullets appear here.</p>'}<h2>Templates (edit to stay truthful)</h2><p><b>Headline:</b> Learning AI agent development | Python</p><p><b>About:</b> I am learning to build AI agents. So far I have built [project] using [tools]. I am looking for [role].</p><p><b>Project line:</b> Built [what] using [tools] to solve [problem], resulting in [measured result].</p>`},
+Progress(){return V.Dashboard()+`<button onclick="if(this.dataset.y){S={done:{},best:null,days:[],hrs:7};save();go('Dashboard')}else{this.dataset.y=1;this.textContent='Click again to erase all progress'}">Reset progress</button>`}};
+function grade(e){e.preventDefault();let n=0;Q.forEach((q,i)=>{const ok=+e.target['q'+i].value===q[2];n+=ok;$('f'+i).textContent=(ok?'✅ Correct. ':'❌ Answer: '+q[1].split('|')[q[2]]+'. ')+q[3]});const p=Math.round(n/Q.length*100);S.best=Math.max(S.best||0,p);tick('quiz',true);$('r').textContent=`Score ${n}/${Q.length} (${p}%). ${p>=70?'Passed.':'Revise the Stage 1 resources in the Roadmap, then retake.'}`}
+function go(v){$('n').innerHTML='<b>AI Agents Academy</b>'+Object.keys(V).map(k=>`<button class="${k==v?'on':''}" onclick="go('${k}')">${k}</button>`).join('');$('m').innerHTML=`<h1>${v}</h1>`+V[v]();scrollTo(0,0)}
+const py='https://docs.python.org/3/tutorial/',hf='https://huggingface.co/learn/agents-course/unit0/introduction';
+const R=[
+['AI basics and setup','What AI, machine learning, deep learning, LLMs and agents are; chatbot vs agent; installing Python and VS Code',[['https://www.elementsofai.com','Elements of AI'],['https://code.visualstudio.com/docs','VS Code docs']],'what are AI agents for beginners','pass the quiz and print hello in Python'],
+['Python foundations','Variables, data types, strings, lists, tuples, sets, dictionaries, if statements',[[py,'Python tutorial'],['https://colab.research.google.com','Google Colab']],'Python for absolute beginners','make a marks calculator'],
+['Python practice and Git','Loops, functions, lambda, errors, files, classes, modules, pip, virtual environments, command line, Git',[[py,'Python tutorial'],['https://git-scm.com/book/en/v2','Pro Git book'],['https://docs.github.com/en/get-started','GitHub guide']],'Git and GitHub for beginners','push a to-do app to GitHub'],
+['APIs and prompting','HTTP, REST, JSON, Postman, API keys, environment variables, system prompts, zero-shot and few-shot prompts',[['https://developer.mozilla.org/en-US/docs/Web/HTTP','MDN: HTTP'],['https://www.promptingguide.ai','Prompting guide']],'REST API and JSON tutorial Python','fetch data from a public API'],
+['LLM APIs','Tokens, context window, temperature, structured output, error handling, hallucinations',[['https://ai.google.dev/gemini-api/docs','Gemini API docs (check free limits)'],['https://ollama.com','Ollama: free local models, needs a capable laptop']],'LLM API chatbot Python','build a chatbot that handles errors'],
+['Agent fundamentals','Agent loop, tool calling, short and long-term memory, planning, human approval',[[hf,'Hugging Face Agents Course']],'AI agent architecture explained','draw the design of one agent'],
+['First framework','Start with smolagents: install, define a tool, run an agent. Learn others later',[['https://huggingface.co/docs/smolagents','smolagents docs']],'smolagents tutorial','build an agent with one tool'],
+['Stronger agents','LangGraph: state, nodes, edges, step limits, testing',[['https://docs.langchain.com','LangChain and LangGraph docs']],'LangGraph tutorial for beginners','add memory and approval to your agent'],
+['RAG','Embeddings, semantic search, vector databases, document loading, text splitting',[['https://docs.trychroma.com','Chroma docs'],['https://huggingface.co/learn/llm-course','Hugging Face LLM Course']],'RAG from scratch Python','answer questions from a PDF'],
+['Multi-agent systems','Roles, communication, orchestration, evaluation, logging, guardrails',[['https://docs.crewai.com','CrewAI docs']],'CrewAI tutorial','make a researcher and writer team'],
+['Portfolio projects','Problem statement, folder structure, testing, README',[['https://docs.github.com/en/get-started','GitHub guide']],'AI agent portfolio project','publish two tested projects'],
+['Deploy and apply','Streamlit, FastAPI, Docker, secrets, cost control, resume, interviews',[['https://docs.streamlit.io','Streamlit docs'],['https://fastapi.tiangolo.com/tutorial/','FastAPI tutorial'],['https://docs.docker.com/get-started/','Docker guide']],'deploy Streamlit AI app','share one live demo']];
+const left=()=>R.findIndex((_,i)=>!S.done['w'+i]);
+V.Roadmap=()=>`<p>Study hours per week: <input type="number" min="2" max="40" value="${S.hrs}" onchange="S.hrs=Math.max(2,+this.value||7);save();go('Roadmap')"> About ${Math.ceil(84/S.hrs)} weeks in total (assumes 84 hours; a rough minimum for a beginner).</p>`+R.map((r,i)=>`<details ${i==left()?'open':''}><summary>Stage ${i+1}: ${r[0]}</summary><p><b>What to learn:</b> ${r[1]}</p><p><b>Resources:</b></p><ul>${r[2].map(x=>`<li>${ln(x[0],x[1])}</li>`).join('')}<li>${yt(r[3])}</li></ul><p><b>You are done when you can:</b> ${r[4]}.</p>${check('w'+i,'Stage complete')}</details>`).join('');
+V.Dashboard=()=>{const i=left(),n=R.filter((_,j)=>S.done['w'+j]).length;let s=0,d=new Date();const f=()=>d.toLocaleDateString('en-CA');if(!S.days.includes(f()))d.setDate(d.getDate()-1);while(S.days.includes(f())){s++;d.setDate(d.getDate()-1)}return `<p>Welcome to AI Agents Academy, a practical learning hub designed to help beginners understand artificial intelligence and build real AI agent skills. Follow the lessons, complete quizzes and projects, and use the roadmap to progress from fundamentals to a working AI portfolio.</p><p>${n} of 12 stages complete, ${12-n} pending</p><progress max="12" value="${n}"></progress><div class="box">Best quiz score: ${S.best==null?'not taken':S.best+'%'}<br>Certificates: ${[0,1,2,3].filter(k=>S.done['c'+k]).length}<br>Projects: ${S.done.p1?1:0}<br>Learning streak: ${s} day(s)</div><div class="box">Next: <b>${i<0?'All stages complete':R[i][0]}</b><br><button onclick="go('Roadmap')">Open roadmap</button></div>`};
+delete V.Lessons;
+const P=[
+['p2','PDF question finder','Find the page of a PDF that answers a question. Skills: document loading, simple retrieval.','pip install pypdf. Put a text-based notes.pdf beside main.py.',String.raw`from pypdf import PdfReader
+import re
+
+def words(text):
+    return set(re.findall(r"[a-z]{3,}", text.lower()))
+
+pages = [p.extract_text() or "" for p in PdfReader("notes.pdf").pages]
+while True:
+    q = input("Question (or quit): ")
+    if q == "quit":
+        break
+    scores = [len(words(q) & words(p)) for p in pages]  # shared words
+    if not any(scores):
+        print("Not found in this PDF.")
+        continue
+    best = scores.index(max(scores))
+    print(f"Page {best+1}: {pages[best][:500]}")`,'Ask about a topic in your PDF. You should see its page number and text.','Scanned PDFs contain pictures, so no text is found. Use a text PDF.','Built a Python tool that retrieves the most relevant PDF page for a question.','What is retrieval, and why can word matching miss answers?'],
+['p3','Article summarizer','Pick the three key sentences of an article. Skills: text processing, scoring.','Save any article as article.txt beside main.py.',String.raw`import re
+from collections import Counter
+
+text = open("article.txt", encoding="utf-8").read()
+sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+stop = {"the","and","that","this","with","for","are","was","from","have"}
+
+def words(s):
+    return [w for w in re.findall(r"[a-z]{3,}", s.lower()) if w not in stop]
+
+freq = Counter(words(text))  # how often each word appears
+
+def score(i):
+    w = words(sentences[i])
+    return sum(freq[x] for x in w) / (len(w) or 1)
+
+top = sorted(range(len(sentences)), key=score, reverse=True)[:3]
+for i in sorted(top):        # keep original order
+    print("-", sentences[i])`,'Run python main.py. Up to three sentences from the article appear.','FileNotFoundError: run the command from the folder holding article.txt.','Built an extractive text summarizer in Python using word-frequency scoring.','How is extractive summarizing different from LLM summarizing?'],
+['p4','Email drafting assistant','Draft common emails and save only after you approve. Skills: templates, input checks, human approval.','No installation needed.',String.raw`TEMPLATES = {
+    "leave": "I would like to request leave on {detail}.",
+    "followup": "I am following up on {detail}.",
+    "thanks": "Thank you for {detail}.",
+}
+
+kind = input("Type (leave/followup/thanks): ").strip().lower()
+if kind not in TEMPLATES:
+    print("Unknown type.")
+else:
+    name = input("Recipient name: ")
+    detail = input("Detail: ")
+    me = input("Your name: ")
+    body = TEMPLATES[kind].format(detail=detail)
+    draft = f"Dear {name},\n\n{body}\n\nRegards,\n{me}"
+    print(draft)
+    if input("Save draft? (y/n): ") == "y":   # human approval
+        with open("draft.txt", "w", encoding="utf-8") as f:
+            f.write(draft)`,'Choose leave, enter the details, type y. draft.txt is created.','Unknown type: enter leave, followup or thanks.','Built an email drafting tool with input checks and an approval step.','Why ask for approval before an action?'],
+['p5','CSV data analyst','Report totals, averages and gaps in a sales file. Skills: pandas, data analysis.','pip install pandas. Create sales.csv with the lines: product,amount then pen,10 then book,50 then pen,15.',String.raw`import pandas as pd
+
+df = pd.read_csv("sales.csv")
+print("Rows and columns:", df.shape)
+print("Missing values:")
+print(df.isna().sum())
+numbers = df.select_dtypes("number")
+for col in numbers:
+    print(f"{col}: total {numbers[col].sum()}, average {numbers[col].mean():.2f}")
+if "product" in df and "amount" in df:
+    totals = df.groupby("product")["amount"].sum()
+    print("Top product:", totals.idxmax())`,'Expected: total 75, average 25.00, top product book.','KeyError or no top product: column names must be exactly product and amount.','Built a pandas script that summarizes sales CSV data and finds the top product.','How would you handle missing values?']];
+const oldP=V.Projects,oldR=V.Resume,oldD=V.Dashboard;
+V.Projects=()=>oldP()+P.map((p,i)=>`<details><summary>Project ${i+2}: ${p[1]}</summary><p><b>Problem:</b> ${p[2]}</p><p><b>Setup:</b> ${p[3]}</p><p><b>Folder:</b> main.py, README.md and any input file</p><p><b>main.py</b></p><pre>${p[4].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre><p><b>Test:</b> ${p[5]}</p><p><b>Common error:</b> ${p[6]}</p><p><b>GitHub and README:</b> follow the Project 1 steps. Use sample data only, never private files.</p><p><b>Interview question:</b> ${p[8]}</p>${check(p[0],'I built, tested and uploaded it')}</details>`).join('')+`<div class="box"><b>Upgrade to real AI (free, local):</b> install Ollama, run <code>ollama pull llama3.2</code> and <code>pip install ollama</code>, then send your text to the model:<pre>from ollama import chat\nr = chat(model="llama3.2", messages=[{"role": "user", "content": "Summarize: your text"}])\nprint(r.message.content)</pre></div>`;
+V.Resume=()=>oldR()+'<h2>Project bullets</h2><ul>'+P.filter(p=>S.done[p[0]]).map(p=>`<li>${p[7]}</li>`).join('')+'</ul>';
+V.Dashboard=()=>oldD().replace(/Projects: \d+/,'Projects: '+['p1','p2','p3','p4','p5'].filter(k=>S.done[k]).length+' of 5');
+const C=[['https://www.freecodecamp.org/learn','freeCodeCamp Python','Free certificate after its required work.'],['https://www.kaggle.com/learn','Kaggle Learn: Python','Free completion certificate.'],[hf,'Hugging Face AI Agents Course','Free certificate after graded work.'],['https://learn.microsoft.com/training','Microsoft Learn: AI training','Free badges, not a certification. Certification exams are paid.']];
+const SC=[[[3,'Start here.']],[[1,'Finish it in this stage.'],[0,'Start it in this stage.']],[[0,'Finish it in this stage.']],[],[],[[2,'Start with Unit 1.']],[[2,'Continue with the smolagents unit.']],[[2,'Finish the remaining work and claim the certificate.']],[],[],[],[]];
+const certs=i=>SC[i].length?SC[i].map(([k,note])=>`<div class="box">${ln(C[k][0],C[k][1])}<p>${C[k][2]} ${note}</p>${check('c'+k,'I completed this')}</div>`).join(''):'<p>No free certificate is listed for this stage. Focus on the practice goal.</p>';
+const oldMap=V.Roadmap;
+V.Roadmap=()=>{let i=0;return oldMap().replace(/<p><b>You are done when/g,m=>'<p><b>Certificate for this stage:</b></p>'+certs(i++)+m)};
+V.Certificates=()=>'<p>Arranged by roadmap stage. Confirm the terms on each site before you start.</p>'+R.map((r,i)=>SC[i].length?`<h2>Stage ${i+1}: ${r[0]}</h2>`+certs(i):'').join('');
+const SQ=[null,
+["Which is a dictionary?|{'a': 1}|[1, 2]|(1, 2)|'a1'|Dictionaries store key and value pairs.","What does print(type(5.0)) show?|float|int|str|bool|A decimal point makes a float.","Which can be changed after creation?|list|tuple|string|number|Lists are mutable.","Which checks equality?|==|=|!=|=>|A single = assigns."],
+["What does range(3) give?|0, 1, 2|1, 2, 3|0 to 3 inclusive|3 only|It starts at 0 and stops before 3.","What sends a value back from a function?|return|print|break|def|print only displays it.","What handles a runtime error?|try and except|for|import|lambda|except catches the error.","Which saves a Git snapshot locally?|git commit|git push|git clone|git status|push uploads commits."],
+["Which HTTP method usually reads data?|GET|DELETE|PUT|PATCH|GET requests a resource.","Where should an API key go?|Environment variable|Public GitHub file|README|Chat message|Keep secrets out of code.","Few-shot prompting means…|giving examples|using short words|asking twice|limiting replies|Examples show the pattern.","Status 404 means…|not found|success|server crashed|too many requests|The resource is missing."],
+["Lower temperature usually gives…|more predictable output|longer output|free calls|guaranteed truth|It reduces randomness, not errors.","The context window is…|how much text the model can handle at once|the app screen|the price|the training date|It is measured in tokens.","Status 429 usually means…|too many requests|bad spelling|success|file missing|Wait and retry.","To get data your code can parse, ask for…|structured JSON|a poem|a longer answer|bold text|Still validate it."],
+["Who runs a tool in tool calling?|Your code|The user's screen|The model weights|The internet|The model only requests it.","Short-term memory usually holds…|the current conversation|all training data|your password|source code|It is passed as context.","What stops endless loops?|A step limit|A bigger font|Higher temperature|More tools|Cap steps and cost.","Which needs human approval?|Sending money|Adding numbers|Reading the date|Formatting text|It is risky to undo."],
+["A tool should have…|a clear description and inputs|no name|hidden behaviour|random output|The model uses these to choose it.","smolagents is…|a Hugging Face agent library|a database|a browser|a language|It is a small agent framework.","If a tool fails, the agent should…|receive the error and handle it|invent a result|delete files|loop forever|Never hide failures.","Best first agent?|One tool, one task|Ten agents|No testing|Full autonomy|Start small to debug easily."],
+["In LangGraph, nodes are…|steps that do work|passwords|servers only|fonts|Edges connect them.","State is…|data carried between steps|the country|a library version|the UI theme|Nodes read and update it.","A conditional edge…|chooses the next step|deletes state|trains a model|installs packages|It branches on a condition.","A good agent test…|checks known inputs and expected behaviour|runs only once in production|checks colours|is skipped|Include failure cases."],
+["RAG first…|retrieves relevant text|retrains the model|deletes documents|translates code|Then the model answers from it.","An embedding is…|numbers representing meaning|a video tag|an API key|a zip file|Similar texts are close together.","Why split documents?|To retrieve focused chunks|To lose content|To change fonts|To avoid testing|Small chunks match better.","Does RAG stop all hallucinations?|No, it reduces them|Yes, always|Only on weekends|Only with PDFs|Answers still need checking."],
+["Use multiple agents when…|roles are distinct and it helps|always|a function is enough|you want higher cost|Start with one agent.","Orchestration means…|coordinating who does what and when|playing music|storing keys|drawing icons|It manages the workflow.","Guardrails…|limit unsafe actions or output|speed the internet|replace tests|add memory|They enforce rules.","Logs help you…|trace what happened|hide errors|train your laptop|avoid Git|Essential for debugging."],
+["A README should explain…|what it does and how to run it|your passwords|nothing|only the title|Recruiters read it first.","requirements.txt lists…|Python dependencies|bugs|users|API keys|Others can install them.",".gitignore is used to…|keep files out of Git|delete Git|run tests|publish a site|Use it for .env files.","Best project evidence?|A tested, working demo|Copied code|Many empty repos|A long title|Show what you can explain."],
+["Streamlit is used to…|build Python web apps|edit images|store Git history|train GPUs|Good for quick demos.","FastAPI is used to…|build APIs|design logos|write emails|manage spreadsheets|It serves endpoints.","A Docker image packages…|the app and its dependencies|only a screenshot|your resume|the internet|It runs consistently.","To control cost…|set usage limits and monitor|share your key|remove limits|ignore bills|Watch usage."]];
+function quiz(i){go('Roadmap');$('m').innerHTML=`<h1>Stage ${i+1} quiz: ${R[i][0]}</h1><p>Pass mark 70% (3 of 4).</p><form onsubmit="mark(event,${i})">`+SQ[i].map((s,n)=>{const a=s.split('|'),o=[0,1,2,3].map(j=>(j+i+n)%4);return `<fieldset class="box"><legend>${n+1}. ${a[0]}</legend>${o.map(k=>`<label><input type="radio" required name="q${n}" value="${k}"> ${a[k+1]}</label>`).join('')}<div id="f${n}"></div></fieldset>`}).join('')+`<button>Submit answers</button> <button type="button" onclick="quiz(${i})">Retake</button> <button type="button" onclick="go('Roadmap')">Back to roadmap</button><p id="r" role="status"></p></form>`}
+function mark(e,i){e.preventDefault();let c=0;SQ[i].forEach((s,n)=>{const a=s.split('|'),ok=e.target['q'+n].value==='0';c+=ok;$('f'+n).textContent=(ok?'✅ Correct. ':'❌ Answer: '+a[1]+'. ')+a[5]});const p=c*25;S.done['s'+i]=Math.max(S.done['s'+i]||0,p);if(p>=70)tick('w'+i,true);save();$('r').textContent=`Score ${c}/4 (${p}%). `+(p>=70?'Passed. Stage complete, open the roadmap for the next one.':'Revise this stage’s resources, then retake.')}
+const oldGrade=grade;grade=e=>{oldGrade(e);if(S.best>=70)tick('w0',true)};
+const oldMap2=V.Roadmap;
+V.Roadmap=()=>oldMap2().replace(/<label><input type="checkbox"[^>]*tick\('w(\d+)'[^>]*> Stage complete<\/label>/g,(m,x)=>{const i=+x,best=i?S.done['s'+i]:S.best;return `<p>${S.done['w'+i]?'✅ Stage complete. ':'Finished studying? Take the quiz to complete this stage. '}${best==null?'':'Best score: '+best+'%. '}<button onclick="${i?`quiz(${i})`:`go('Quiz')`}">Take stage ${i+1} quiz</button></p>`});
+if(S.best>=70&&!S.done.w0)tick('w0',true);
+go('Dashboard');
+</script></body></html>
